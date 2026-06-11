@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "One and Only Toolbox",
+    "slug": "one-and-only-toolbox",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android", "web"],
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true
+  }
+}
