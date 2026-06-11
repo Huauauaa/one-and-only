@@ -10,8 +10,14 @@ import {
   View
 } from "react-native";
 
+declare const process: {
+  env?: {
+    EXPO_PUBLIC_API_BASE_URL?: string;
+  };
+};
+
 const API_BASE_URL =
-  process.env.EXPO_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8080";
+  process.env?.EXPO_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8080";
 
 type DefaultsResponse = {
   author: string;
@@ -56,13 +62,14 @@ function toInputDate(date: Date): string {
 
 async function fetchJson<T>(path: string): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`);
-  const data = (await response.json()) as T | ApiError;
+  const data = (await response.json()) as T;
 
   if (!response.ok) {
-    throw new Error("error" in data ? data.error : "request failed");
+    const apiError = data as ApiError;
+    throw new Error(apiError.error ?? "request failed");
   }
 
-  return data as T;
+  return data;
 }
 
 function buildStatsPath(
