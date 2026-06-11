@@ -10,14 +10,17 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@expo/metro-runtime": "latest",
-    "expo": "latest",
-    "react": "latest",
-    "react-native": "latest",
-    "react-native-web": "latest"
+    "@expo/metro-runtime": "^56.0.15",
+    "expo": "^56.0.11",
+    "react": "^19.2.7",
+    "react-native": "^0.86.0",
+    "react-native-web": "^0.21.2"
   },
   "devDependencies": {
-    "@types/react": "latest",
-    "typescript": "latest"
+    "@types/react": "^19.2.17",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "uuid": "11.1.1"
   }
 }
